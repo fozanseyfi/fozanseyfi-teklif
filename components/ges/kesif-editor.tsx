@@ -38,6 +38,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { openPrintWindow } from "@/lib/print-window";
 
 function fmt(n: number, d = 0) {
   return n.toLocaleString("tr-TR", {
@@ -90,13 +91,8 @@ function printKesif(
     firmName,
     userEmail,
   });
-  const w = window.open("", "_blank");
+  const w = openPrintWindow(html, { print: true, delay: 300 });
   if (!w) return;
-  w.document.write(html);
-  w.document.close();
-  setTimeout(() => {
-    w.print();
-  }, 300);
 }
 
 export function KesifEditor({ projectId, projectName, type, data, settings, firmName, brand, userEmail }: Props) {

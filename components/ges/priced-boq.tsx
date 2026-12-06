@@ -31,6 +31,7 @@ import {
   type BrandContext,
   type BrandSettings,
 } from "@/lib/pdf-brand";
+import { openPrintWindow } from "@/lib/print-window";
 
 function escapeHtml(s: string): string {
   return s
@@ -1084,9 +1085,6 @@ function buildPrintHtml(
 }
 
 function openPrint(html: string) {
-  const w = window.open("", "_blank");
+  const w = openPrintWindow(html, { print: true, delay: 300 });
   if (!w) return;
-  w.document.write(html);
-  w.document.close();
-  setTimeout(() => w.print(), 300);
 }

@@ -23,6 +23,7 @@ import { DetailPageHeader, prevHref } from "@/components/ges/detail-page-header"
 import { resolveBrand, type BrandSettings } from "@/lib/pdf-brand";
 import { buildBoqPrintHtml } from "@/lib/share-print/boq";
 import { useReadOnly } from "@/lib/readonly-context";
+import { openPrintWindow } from "@/lib/print-window";
 
 function fmt(n: number, d = 0) {
   return n.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -137,11 +138,8 @@ export function BoQView({
       userEmail,
       showPrices,
     });
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html, { print: true, delay: 300 });
     if (!w) return;
-    w.document.write(html);
-    w.document.close();
-    setTimeout(() => w.print(), 300);
   }
 
   function handleExcel() {

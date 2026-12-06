@@ -13,6 +13,7 @@ import {
   type NotebookData, type NbNote, type NbContact, type NbCompany, type NbTopic,
 } from "@/lib/notebook/types";
 import { todayISO, isOver, fmtDate, fmtShort, monthLabel, initials, peopleStr, noteToText, noteToPrintHtml, waLink, mailLink, type PrintBrand } from "@/lib/notebook/util";
+import { openPrintWindow } from "@/lib/print-window";
 
 type View = "notes" | "edit" | "view" | "contacts" | "companies" | "tasks" | "cal";
 type RegItem = NbContact & NbCompany;
@@ -100,10 +101,8 @@ export function NotebookApp({ initial, brand, canDelete }: { initial: NotebookDa
   }
 
   function doPdf(n: NbNote) {
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(noteToPrintHtml(n, brand));
     if (!w) { toast.error("Açılır pencere engellendi — tarayıcı izni verin"); return; }
-    w.document.write(noteToPrintHtml(n, brand));
-    w.document.close();
   }
   async function doCopy(n: NbNote) { try { await navigator.clipboard.writeText(noteToText(n)); toast.success("Metin panoya kopyalandı"); } catch { toast.error("Kopyalanamadı"); } }
   async function addPhotos(files: FileList | null) {

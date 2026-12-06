@@ -90,6 +90,7 @@ import {
   createStatementToken,
   type CostLineInput,
 } from "@/app/actions/cost-control";
+import { openPrintWindow } from "@/lib/print-window";
 
 function fmt(n: number, d = 0) {
   return formatNumber(n, d);
@@ -287,13 +288,11 @@ export function CostProjectDetail({
       todayISO: new Date().toISOString().slice(0, 10),
       rows,
     });
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html);
     if (!w) {
       toast.error("Açılır pencere engellendi — izin verin");
       return;
     }
-    w.document.write(html);
-    w.document.close();
   }
 
   // Tüm sayfanın tek PDF raporu: 1) özet 2) kalemler 3) ödeme listesi.
@@ -370,13 +369,11 @@ export function CostProjectDetail({
         amount: m.currentProfitTL * ((p.sharePercent || 0) / 100),
       })),
     });
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html);
     if (!w) {
       toast.error("Açılır pencere engellendi — izin verin");
       return;
     }
-    w.document.write(html);
-    w.document.close();
   }
 
   function removeProject() {
@@ -1097,13 +1094,11 @@ function CollectionsCard({
         linkUrl: l || undefined,
         qrSvg: l ? qrSvgMarkup(l) : undefined,
       });
-      const w = window.open("", "_blank");
+      const w = openPrintWindow(html);
       if (!w) {
         toast.error("Açılır pencere engellendi — izin verin");
         return;
       }
-      w.document.write(html);
-      w.document.close();
       // HTML içindeki window.onload → otomatik yazdır (PDF olarak kaydet).
     });
   }
@@ -1612,13 +1607,11 @@ function PaymentOwnersCard({
       todayISO: new Date().toISOString().slice(0, 10),
       groups,
     });
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html);
     if (!w) {
       toast.error("Açılır pencere engellendi — izin verin");
       return;
     }
-    w.document.write(html);
-    w.document.close();
   }
 
   if (groups.length === 0) return null;

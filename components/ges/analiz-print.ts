@@ -10,6 +10,7 @@ import {
   type BrandSettings,
 } from "@/lib/pdf-brand";
 import { DEFAULT_QUOTE_META } from "@/lib/quote";
+import { openPrintWindow } from "@/lib/print-window";
 
 interface PrintArgs {
   project: Project;
@@ -45,11 +46,8 @@ function escapeHtml(s: string): string {
  */
 export function printAnaliz(args: PrintArgs) {
   const html = buildAnalizPrintHtml(args);
-  const w = window.open("", "_blank");
+  const w = openPrintWindow(html, { print: true, delay: 400 });
   if (!w) return;
-  w.document.write(html);
-  w.document.close();
-  setTimeout(() => w.print(), 400);
 }
 
 export function buildAnalizPrintHtml({ project, settings: s, kesifA, kesifB, timeline, firmName, brand, userEmail }: PrintArgs): string {

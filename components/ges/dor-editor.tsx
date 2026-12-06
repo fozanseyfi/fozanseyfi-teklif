@@ -26,6 +26,7 @@ import {
 import { toast } from "sonner";
 import { DetailPageHeader, prevHref } from "@/components/ges/detail-page-header";
 import { useReadOnly } from "@/lib/readonly-context";
+import { openPrintWindow } from "@/lib/print-window";
 
 const RESP_OPTIONS = ["Yüklenici", "İşveren", "Paylaşımlı", "—"];
 
@@ -185,11 +186,8 @@ export function DorEditor({ projectId, projectName, data, firmName, brand, userE
       firmName,
       userEmail,
     });
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html, { print: true, delay: 300 });
     if (!w) return;
-    w.document.write(html);
-    w.document.close();
-    setTimeout(() => w.print(), 300);
   }
 
   return (

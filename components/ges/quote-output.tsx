@@ -21,6 +21,7 @@ import {
   lineTotalSaleOut,
   QUOTE_ITEM_KIND_LABELS,
 } from "@/lib/quote";
+import { openPrintWindow } from "@/lib/print-window";
 
 interface Props {
   projectId: string;
@@ -74,10 +75,8 @@ export function QuoteOutput({ projectId, quoteTitle, customer, revisions, brand,
   function downloadPdf() {
     if (!meta) return;
     const html = buildQuotePrintHtml({ quoteTitle, customer, items, meta, brand: brandCtx, firmName, userEmail });
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html);
     if (!w) return;
-    w.document.write(html);
-    w.document.close();
     // Yazdırma HTML içindeki window.onload script'i ile (görseller yüklenince) tetiklenir.
   }
 

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { FileDown, Maximize2 } from "lucide-react";
+import { openPrintWindow } from "@/lib/print-window";
 
 /**
  * Paylaşım sekmelerinde PDF görünümünü doğrudan gösterir: yazdırılabilir
@@ -11,11 +12,8 @@ import { FileDown, Maximize2 } from "lucide-react";
  */
 export function ShareDocFrame({ html, title, desc }: { html: string; title: string; desc?: string }) {
   function openInNew(print: boolean) {
-    const w = window.open("", "_blank");
+    const w = openPrintWindow(html, { print, delay: 400 });
     if (!w) return;
-    w.document.write(html);
-    w.document.close();
-    if (print) setTimeout(() => w.print(), 400);
   }
 
   return (
