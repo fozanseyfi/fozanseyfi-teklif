@@ -175,7 +175,10 @@ export function computeCostProjectMetrics(inp: CostProjectMetricsInput): CostPro
     actualNetTL += net;
     actualVatTL += vat;
     paidTL += paidLine;
-    payableRemainingTL += Math.max(0, net + vat - paidLine);
+    // KDV yuvarlamasından kalan kuruş farkları (< 1 TL) ödenmiş sayılır; yoksa toplamda "₺1" gibi
+    // gerçek olmayan bir borç görünür.
+    const lineRemaining = net + vat - paidLine;
+    payableRemainingTL += lineRemaining >= 1 ? lineRemaining : 0;
     if (l.isInvoiced) {
       invoicedNetTL += net;
       invoicedVatTL += vat;

@@ -8,6 +8,7 @@ import {
   watermarkHtml,
   type BrandContext,
 } from "@/lib/pdf-brand";
+import { fmtQty } from "@/lib/qty-format";
 
 function fmt(n: number, d = 0) {
   return n.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -86,7 +87,7 @@ export function buildBoqPrintHtml({
           <td class="dim">${escapeHtml(it.tip || "")}</td>
           <td class="dim">${escapeHtml(it.marka || "")}</td>
           <td style="text-align:center" class="dim">${escapeHtml(it.birim)}</td>
-          <td style="text-align:right" class="num">${fmt(it.miktar, it.miktar < 100 ? 2 : 0)}</td>
+          <td style="text-align:right" class="num">${fmtQty(it.miktar)}</td>
           ${showPrices ? `<td style="text-align:right" class="num">$${fmt(unitUsd, it.code.startsWith("A.1") ? 3 : 2)}</td><td style="text-align:right;font-weight:700">$${fmt(cost)}</td>` : ""}
         </tr>`;
         })

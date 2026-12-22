@@ -24,6 +24,7 @@ import { resolveBrand, type BrandSettings } from "@/lib/pdf-brand";
 import { buildBoqPrintHtml } from "@/lib/share-print/boq";
 import { useReadOnly } from "@/lib/readonly-context";
 import { openPrintWindow } from "@/lib/print-window";
+import { fmtQty } from "@/lib/qty-format";
 
 function fmt(n: number, d = 0) {
   return n.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -389,7 +390,7 @@ export function BoQView({
                               <td className={cn("whitespace-nowrap px-2.5 py-1 align-top text-muted-foreground", colTip)}>{item.marka}</td>
                               <td className={cn("whitespace-nowrap px-2.5 py-1 text-center align-top text-muted-foreground", colBirim)}>{item.birim}</td>
                               <td className="whitespace-nowrap px-2.5 py-1 text-right align-top tabular-nums text-foreground">
-                                {fmt(item.miktar, item.miktar < 100 ? 2 : 0)}
+                                {fmtQty(item.miktar)}
                                 {isReadonly && (
                                   <span className="ml-1 text-[10.5px] text-muted-foreground sm:hidden">{item.birim}</span>
                                 )}

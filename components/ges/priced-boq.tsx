@@ -32,6 +32,7 @@ import {
   type BrandSettings,
 } from "@/lib/pdf-brand";
 import { openPrintWindow } from "@/lib/print-window";
+import { fmtQty } from "@/lib/qty-format";
 
 function escapeHtml(s: string): string {
   return s
@@ -386,7 +387,7 @@ export function PricedBoQ({ projectId, projectName, project, kesifA, kesifB, set
           <td class="dim">${it.tip || ""}</td>
           <td class="dim">${it.marka || ""}</td>
           <td style="text-align:center" class="dim">${it.birim}</td>
-          <td style="text-align:right" class="num">${fmt(it.miktar, it.miktar < 100 ? 2 : 0)}</td>
+          <td style="text-align:right" class="num">${fmtQty(it.miktar)}</td>
           <td style="text-align:right">$${fmt(unitPrice, it.code.startsWith("A.1") ? 3 : 2)}</td>
           <td style="text-align:right;font-weight:700">$${fmt(sp)}</td>
         </tr>`;
@@ -839,7 +840,7 @@ export function PricedBoQ({ projectId, projectName, project, kesifA, kesifB, set
                               <td className={cn("whitespace-nowrap px-2.5 py-1 align-top text-muted-foreground", colTip)}>{item.marka}</td>
                               <td className={cn("whitespace-nowrap px-2.5 py-1 text-center align-top text-muted-foreground", colBirim)}>{item.birim}</td>
                               <td className="whitespace-nowrap px-2.5 py-1 text-right align-top tabular-nums text-foreground">
-                                {fmt(item.miktar, item.miktar < 100 ? 2 : 0)}
+                                {fmtQty(item.miktar)}
                                 {mode && (
                                   <span className="ml-1 text-[10.5px] text-muted-foreground sm:hidden">{item.birim}</span>
                                 )}

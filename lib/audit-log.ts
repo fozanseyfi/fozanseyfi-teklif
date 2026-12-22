@@ -20,6 +20,30 @@ export async function logAudit(
   details: Record<string, unknown> = {},
 ): Promise<void> {
   try {
+    // Otomatik kayıt her değişiklikte çağrılır; aynı kişi aynı kaydı 15 dk içinde tekrar kaydederse
+    // yeni satır açmak yerine son satırın zamanı güncellenir (yoksa liste aynı satırlarla dolar).
+    if (action.startsWith("save_") && resourceId) {
+      const recent = await prisma.auditLog.findFirst({
+        where: {
+          organizationId: user.organizationId,
+          actorId: user.id,
+          action,
+          resourceId,
+          createdAt: { gte: new Date(Date.now() - 15 * 60_000) },
+        },
+        orderBy: { createdAt: "desc" },
+        select: { id: true, details: true },
+      });
+      if (recent) {
+        const prev = (recent.details ?? {}) as Record<string, unknown>;
+        const count = typeof prev.saveCount === "number" ? prev.saveCount + 1 : 2;
+        await prisma.auditLog.update({
+          where: { id: recent.id },
+          data: { createdAt: new Date(), resourceName, details: { ...prev, ...details, saveCount: count } as never },
+        });
+        return;
+      }
+    }
     await prisma.auditLog.create({
       data: {
         organizationId: user.organizationId,

@@ -7,6 +7,7 @@ import {
   watermarkHtml,
   type BrandContext,
 } from "@/lib/pdf-brand";
+import { fmtQty } from "@/lib/qty-format";
 
 function fmt(n: number, d = 0) {
   return n.toLocaleString("tr-TR", {
@@ -57,7 +58,7 @@ export function buildKesifPrintHtml({
         <td class="dim">${it.tip || ""}</td>
         <td class="dim">${it.marka || ""}</td>
         <td style="text-align:center" class="dim">${it.birim}</td>
-        <td style="text-align:right" class="num">${fmt(it.miktar, it.miktar < 100 ? 2 : 0)}</td>
+        <td style="text-align:right" class="num">${fmtQty(it.miktar)}</td>
         <td style="text-align:right" class="dim">${it.rawFiyat.toLocaleString("en-US", { maximumFractionDigits: 3 })} ${it.fiyatCur}</td>
         <td style="text-align:right;font-weight:700;color:#1e293b">$${fmt(total)}</td>
         <td style="text-align:right" class="dim">₺${fmt(total * settings.usd)}</td>

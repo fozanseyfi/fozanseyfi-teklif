@@ -149,7 +149,8 @@ export default async function TemplatesPage() {
                       USD/Wp
                     </p>
                     <p className="mt-0.5 font-bold tabular-nums text-foreground">
-                      {epc ? `$${epc.perKwUsd.toFixed(3)}` : "—"}
+                      {/* perKwUsd USD/kWp'tir; başlık USD/Wp olduğu için 1000'e bölünür */}
+                      {epc ? `$${(epc.perKwUsd / 1000).toFixed(3)}` : "—"}
                     </p>
                   </div>
                 </div>

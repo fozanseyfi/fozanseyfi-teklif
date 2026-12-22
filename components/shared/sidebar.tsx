@@ -533,7 +533,7 @@ export function Sidebar({ userName, userEmail, firmName, userRole, organizations
             className="flex min-w-0 items-center gap-2 rounded-lg transition-opacity hover:opacity-80"
           >
             <BrandMark className="size-8 shrink-0 rounded-lg shadow-sm" />
-            <p className="shimmer-text truncate text-sm font-semibold text-foreground">
+            <p className="shimmer-text hidden truncate text-sm font-semibold text-foreground min-[400px]:block">
               Teklif Platformu
             </p>
           </Link>

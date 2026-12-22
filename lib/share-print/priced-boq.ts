@@ -8,6 +8,7 @@ import {
   watermarkHtml,
   type BrandContext,
 } from "@/lib/pdf-brand";
+import { fmtQty } from "@/lib/qty-format";
 
 function escapeHtml(s: string): string {
   return s
@@ -339,7 +340,7 @@ export function buildPricedBoqDetailedHtml(args: BuildPricedBoqArgs): string {
           <td class="dim">${escapeHtml(it.tip || "")}</td>
           <td class="dim">${escapeHtml(it.marka || "")}</td>
           <td style="text-align:center" class="dim">${escapeHtml(it.birim)}</td>
-          <td style="text-align:right" class="num">${fmt(it.miktar, it.miktar < 100 ? 2 : 0)}</td>
+          <td style="text-align:right" class="num">${fmtQty(it.miktar)}</td>
           <td style="text-align:right">$${fmt(unitPrice, it.code.startsWith("A.1") ? 3 : 2)}</td>
           <td style="text-align:right;font-weight:700">$${fmt(sp)}</td>
         </tr>`;
